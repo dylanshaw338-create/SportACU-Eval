@@ -1,0 +1,7 @@
+<SUBTITLE_TEXT_ONLY>
+Select exactly ONE category that best represents the primary abstract meaning suggested by the subtitle text alone. Do not infer visual events that are not stated. Do not use outside knowledge.
+Return JSON only. The "primary_category" field must be exactly one of "A1", "A2", "A3", "B1", "B2", "B3", "C1", or "C2". The "confidence" field must be an integer from 0 to 100.
+{"literal_content":"what the subtitle text explicitly says","key_detail":"the most important textual detail","primary_category":"A1","evidence":["evidence 1","evidence 2"],"confidence":0,"uncertainty":"brief uncertainty or none"}
+
+SUBTITLE TEXT:
+{subtitle_text}

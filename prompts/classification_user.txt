@@ -1,0 +1,14 @@
+<SPORTS_VIDEO_FRAMES>
+
+The input consists of frames sampled at one frame per second from one sports-video clip. If sampling produces more than 100 frames, 100 frames are selected uniformly across the clip. The frames are provided in chronological order, without audio or external information.
+Which ONE category best represents the primary abstract meaning of the clip? Base your answer on the supplied frames.
+
+Return exactly one valid JSON object. The "primary_category" field must be exactly one of "A1", "A2", "A3", "B1", "B2", "B3", "C1", or "C2". The "confidence" field must be an integer from 0 to 100.
+{
+"literal_content": "what is happening in the clip",
+"key_detail": "the most important visual detail",
+"primary_category": "A1",
+"evidence": ["evidence 1", "evidence 2"],
+"confidence": 0,
+"uncertainty": "brief uncertainty or none"
+}

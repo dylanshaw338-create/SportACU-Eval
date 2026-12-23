@@ -1,0 +1,21 @@
+The input contains {n_frames} frames sampled at one frame per second from the same sports-video clip. The frames are presented in chronological order.
+
+If the original video contains more than {max_frames} sampled frames, {max_frames} frames are uniformly selected to represent the full clip.
+
+For each question, choose the single best answer based on the provided frames. Answer every question exactly once and preserve the question order. The "option" field must contain exactly one of: "A", "B", "C", or "D". Keep each explanation brief and grounded in the provided frames.
+
+Return exactly one valid JSON object in the following format:
+{{
+  "answers": [
+    {{
+      "uid": "<question uid>",
+      "option": "A",
+      "answer_text": "<the exact text of the selected option>",
+      "explanation": "<brief reason for this answer>"
+    }}
+  ]
+}}
+
+Questions:
+
+{questions}

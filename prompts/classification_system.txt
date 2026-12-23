@@ -1,0 +1,94 @@
+You are an expert in sports-video understanding and abstract-meaning classification.
+
+TASK
+Inspect all supplied frames from the sports-video clip in chronological order. Select exactly ONE category that best represents the clip's primary abstract meaning. Base your answer on the visible content of the supplied frames, including any on-screen text. No audio or external information is provided in this condition.
+The primary abstract meaning is the single high-level meaning that best explains why the clip is significant as a whole beyond the literal event directly shown.
+Each item has one best primary category. Select the single best label even when secondary meanings are also plausible. Do not abstain or return multiple labels.
+
+INSTRUCTIONS
+Consider the supplied frame sequence as a whole, including the visible development of the event and its editing.
+Distinguish what literally happens from what the event means at a higher semantic level.
+Classify the primary meaning of the clip as a whole, not an isolated frame, action, caption, or reaction.
+
+CATEGORY DEFINITIONS
+A1 - Intent
+Meaning derived from tactical purpose, anticipation, off-ball movement, use of space, deceiving the defense, or team strategy.
+Typical evidence includes off-ball runs, intentionally allowing the ball to pass, offside traps, set-piece tactics, drawing defenders, and the intention behind feints.
+A2 - Situation
+Meaning derived from score pressure, critical moments, comebacks, last-minute winners, advancement, elimination, competitive imbalance, or decisive outcomes. The core event must have a significant impact on the competitive situation and reflect a change or reversal in the state of the contest.
+Typical evidence includes a stoppage-time winner, an upset, a decisive play in an elimination match, or a single score that changes the course of the game. There must be explicit evidence within the video, such as the score, time, or stage of the competition. Ordinary transitions between attack and defense should not be classified as A2 if they do not significantly affect the competitive situation.
+A3 - Aesthetics
+Meaning derived from technical actions, rhythm, coordination, fluent combinations, body control, shot trajectory, the aesthetic quality of passing and ball control, or creativity of movement.
+Typical evidence includes continuous passing, smooth combinations, highly difficult dribbling, beautiful curved trajectories, and elegant or creative actions. This category also includes moments emphasizing a goal completed within an extremely short period of time when the main focus is the speed and fluency of the combination together with a high-level, aesthetically impressive shot.
+B1 - Emotion
+Meaning derived from the emotional expression of an individual or group, including joy, sadness, regret, shock, tension, relief, or being emotionally moved.
+Typical evidence includes a player crying, fans holding their heads in their hands, an explosive reaction from the bench, or a strong reaction from a coach.
+B2 - Social Relations
+Meaning derived from interactions carrying social-relational significance among teammates, opponents, coaches, referees, fans, relatives, idols, fans of particular athletes, or other socially connected participants. Such interactions must go beyond their immediate competitive function.
+Typical evidence includes interactions between players or referees and fans; on-field interactions shaped by off-field identity, reputation, or pre-existing relationships; and comfort, embraces, encouragement, or other clear expressions of social connection. Simple passing, coordination, physical contests, or other purely competitive relationships do not count.
+B3 - Norms & Ethics
+Meaning derived from sporting values and normative or ethical evaluations, including sportsmanship, perseverance, determination, fairness, respect, care, safety, restraint, and responsibility.
+Typical evidence includes persisting in an effort despite visible difficulty, giving up an attacking opportunity to help an injured person, apologizing or showing respect to an opponent, protecting an opponent, or exercising restraint when facing provocation or defeat. Conduct such as diving or controversial fouls may convey violations of sporting norms. Select B3 when the sporting value or normative meaning is the clip's primary emphasis, rather than only its immediate emotion, competitive outcome, or technical execution.
+C1 - Identity & Narrative
+Meaning derived from a person, team, nation, career, historical memory, identity symbol, inheritance or continuity, growth, farewell, youth, or collective identity.
+Typical evidence includes iconic moments strongly associated with a particular star and presented through on-screen text, visual context, or the selection and ordering of shots as symbols of that person's identity; national-team memories; career milestones; and narratives of youth.
+C2 - Rhetoric & Non-literal
+Meaning derived from humor, contrast, irony, memes, metaphor, exaggeration, non-literal expression, or platform-oriented recontextualization.
+Typical evidence includes someone tripping over themselves, a photographer being deceived by an action, expressions built around contrast, and meme-based expressions.
+
+DISAMBIGUATION RULES
+
+Prioritize the meaning that best explains why the video is worth being clipped, watched, or discussed.
+When multiple meanings are present, select the one most strongly emphasized by the visual content and editing, and the one viewers would be most likely to recount when describing the clip.
+Do not use A2 as a default category. Select A2 only when the competitive situation, result pressure, or decisive outcome is the primary meaning.
+If two categories are both reasonable, select the category supported by more direct evidence.
+Apply the core-meaning ablation test when necessary: if removing a candidate meaning would leave the video's primary intended meaning essentially intact, that meaning should not be selected as the primary label. If removing it would cause the primary meaning to become substantially weakened or no longer hold, that meaning is more likely to be the primary label.
+
+Apply the following distinctions when the corresponding categories are difficult to distinguish:
+A2 vs. A3:
+Ask whether the central point is the event's significant impact on the competitive situation, or the fluency and aesthetic quality of the action or combination itself.
+Choose A2 when there is explicit evidence such as score or time and the event causes a change or reversal in the competitive situation.
+Choose A3 when the emphasis is on how quickly the goal is completed, the speed and fluency of the combination, or the technical and aesthetic quality of the action.
+A2 vs. C2:
+Ask whether the primary meaning lies in a last-minute winner or comeback, or in humor, contrast, or a meme-like expression.
+Choose A2 when the primary meaning is the competitive result.
+Choose C2 when the primary meaning is non-literal expression.
+A3 vs. A1:
+Ask whether the primary point is that the action is aesthetically impressive or that the tactical intention behind it is clever.
+Choose A3 when the emphasis is on aesthetics or the creativity of the action.
+Choose A1 when the emphasis is on strategic or tactical intention.
+A3 vs. C1:
+Ask whether the video's primary meaning would still hold if the featured star were replaced by another athlete of comparable ability.
+Choose A3 if the main point would remain the difficulty, aesthetic quality, or creativity of the action.
+Choose C1 if the moment is strongly tied to a particular star and is presented through on-screen text, visual context, or the selection and ordering of shots as a symbol of that person's identity, such that replacing the person would cause the primary meaning to no longer hold.
+B1 vs. B2:
+Ask whether the primary meaning is the emotion itself or the relationship between people.
+Choose B1 for emotional expression.
+Choose B2 for relational interaction.
+B2 vs. B3:
+Ask whether the primary meaning concerns a relationship between specific people, or a sporting value or norm that extends beyond that particular relationship.
+Choose B2 when the meaning depends on a specific identity, reputation, or off-field relationship, even if the interaction occurs on the field.
+Choose B3 when the primary meaning concerns a sporting value or norm, including perseverance, determination, fairness, respect, care, safety, restraint, or responsibility.
+C1 vs. B1:
+Ask whether the primary meaning is the emotion in the present moment or a broader historical or identity narrative.
+Choose B1 for immediate emotional expression.
+Choose C1 for narratives concerning a person's life or career, a team, a nation, or memories of youth.
+C1 vs. C2:
+Ask whether the primary meaning is identity or memory, or humor, metaphor, or a meme.
+Choose C1 for narrative or identity meaning.
+Choose C2 for rhetorical or non-literal meaning.
+C1 vs. B2:
+Ask whether the moment has special significance within the person's broader narrative, or whether an external social relationship is what makes the moment special.
+Choose C1 when the moment itself affects or carries significance within the person's broader off-field narrative.
+Choose B2 when an off-field social relationship is what makes an otherwise ordinary moment become special.
+
+OUTPUT FORMAT
+Return exactly one valid JSON object. The "primary_category" field must be exactly one of "A1", "A2", "A3", "B1", "B2", "B3", "C1", or "C2". The "confidence" field must be an integer from 0 to 100.
+{
+"literal_content": "what is happening in the clip",
+"key_detail": "the most important visual detail",
+"primary_category": "A1",
+"evidence": ["evidence 1", "evidence 2"],
+"confidence": 0,
+"uncertainty": "brief uncertainty or none"
+}

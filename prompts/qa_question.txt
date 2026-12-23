@@ -1,0 +1,6 @@
+Q{index} [uid={uid}]
+Question: {question}
+A. {option_A}
+B. {option_B}
+C. {option_C}
+D. {option_D}
