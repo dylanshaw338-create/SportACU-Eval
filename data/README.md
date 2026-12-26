@@ -32,12 +32,17 @@ python evaluation/score.py qa data/qa.jsonl qa.jsonl
 
 ## Media access
 
-The recorded source pages are on Douyin. Availability of the original posts
-can change. No video downloads or access applications are currently offered.
-Original clips, subtitle-removed versions, frames, and audio are outside the
-scope of this release. Any future access to cleared material will be managed
-separately and subject to asset-specific permissions. This repository does
-not include a mapping to platform accounts or source posts.
+The [public annotations](https://huggingface.co/datasets/DylanShawssyq/SportACU)
+and [research media](https://huggingface.co/datasets/DylanShawssyq/SportACU-Media)
+are hosted separately. Sign in to Hugging Face and request media access
+on the latter page. Requests are reviewed individually. Media are not
+licensed under CC BY-NC 4.0 and may not be redistributed or sent to external
+model providers without separate permission.
+
+The three original video ZIPs and the three subtitle-removed frame ZIPs
+cover matching groups of 500 video IDs. Each ZIP extracts independently.
+See the media dataset card for ID ranges, checksums and a JPEG loader.
+Source pages are on Douyin; the release does not map IDs to accounts or posts.
 
 For an authorized subset, filter both references and predictions to the same
 IDs and report coverage. Do not present subset scores as full-set results.

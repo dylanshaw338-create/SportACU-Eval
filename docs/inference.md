@@ -9,10 +9,15 @@ video preprocessing or historical API responses bit for bit.
 Install the optional dependencies with
 `python -m pip install -r inference/requirements.txt`. The offline scorer needs
 only Python. Use the original videos for Diagnostic QA and run classification
-separately on original and subtitle-removed clips. Place each condition in
-its own directory, named by video ID, for example `original/v000001.mp4` or
-`original/000001/video.mp4`. The loader expects already processed clips for
-the subtitle-removed condition. It does not remove subtitles.
+separately on the original and subtitle-removed inputs. The original ZIPs
+from [SportACU Media](https://huggingface.co/datasets/DylanShawssyq/SportACU-Media)
+extract to `original/v000001.mp4`, etc. The loader also accepts
+`original/000001/video.mp4`.
+
+The subtitle-removed ZIPs contain pre-sampled 1 fps JPEG sequences, not
+MP4s. Use the frame-reading example in the media dataset card for those
+archives. The MP4 loader below does not read JPEG directories or remove
+subtitles.
 
 Each run samples at 1 fps, starting at time zero. The reference loader uses
 the nominal frame rate and the nearest frame to each sampled second. If more

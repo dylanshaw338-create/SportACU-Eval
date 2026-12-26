@@ -12,9 +12,12 @@ questions about the details that convey it.
 **Release v1.0.0 · Code and original annotations.** The three data files
 contain the [classification labels](data/classification.jsonl), [Chinese
 questions and options](data/questions.jsonl), and [QA answer keys](data/qa.jsonl).
-Source videos, frames, audio, and links to individual posts are not included.
-You can verify the annotations and score predictions offline. Running a new
-visual model on the full benchmark requires the matching video inputs.
+You can also [browse the annotations on Hugging Face](https://huggingface.co/datasets/DylanShawssyq/SportACU).
+Verification and scoring work offline without video files.
+
+**Video inputs.** [Request access to SportACU Media](https://huggingface.co/datasets/DylanShawssyq/SportACU-Media)
+for the original MP4s and subtitle-removed frames. Requests are reviewed
+individually. Media and source links are not included in this GitHub repository.
 See [data formats and media access](data/README.md).
 
 ```bash
