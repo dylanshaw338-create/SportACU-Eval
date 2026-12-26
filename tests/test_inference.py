@@ -1,10 +1,12 @@
+import argparse
+import base64
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from evaluation.gap import conditional_errors
-from inference.run import indices, messages, parse, read_inputs
+from inference.run import frame_paths, indices, messages, parse, read_inputs, read_jpegs, run
 
 
 class PipelineTests(unittest.TestCase):
@@ -15,6 +17,39 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(set(actual)), 100)
         self.assertEqual((actual[0], actual[-1]), (0, 156 * 30))
         self.assertEqual(sorted(actual), actual)
+
+    def test_published_jpegs_keep_order_and_apply_cap_once(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "v000001"
+            folder.mkdir()
+            originals = []
+            for i in range(1, 158):
+                data = b"\xff\xd8" + bytes([i]) + b"\xff\xd9"
+                (folder / f"frame_{i:05d}.jpg").write_bytes(data)
+                originals.append(data)
+                if i == 3:
+                    self.assertEqual(len(frame_paths(root, folder.name)), 3)
+            selected = read_jpegs(frame_paths(root, folder.name))
+            self.assertEqual([base64.b64decode(s) for s in selected],
+                             [originals[round(i * 156 / 99)] for i in range(100)])
+
+    def test_invalid_frame_sequence(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "v000001"
+            folder.mkdir()
+            (folder / "frame_00002.jpg").touch()
+            for vid in (folder.name, "v000002", "../v000001"):
+                with self.assertRaises(ValueError):
+                    frame_paths(root, vid)
+            (folder / "frame_00001.jpg").touch()
+            with self.assertRaisesRegex(ValueError, "truncated JPEG"):
+                read_jpegs(frame_paths(root, folder.name))
+
+    def test_qa_requires_original_videos(self):
+        with self.assertRaisesRegex(ValueError, "original videos"):
+            run(argparse.Namespace(task="qa", frames=Path("subtitle_removed_frames")))
 
     def test_visual_tasks_are_independent(self):
         q = {"id": "q000002", "question": "Why?", "options": dict(zip("ABCD", "1234"))}

@@ -1,28 +1,70 @@
 # SportACU: Benchmarking Abstract Concept Understanding in Sports
 
-**1,500 videos across 42 sports · 2,938 expert-designed questions · 8 categories in 3 pillars**
+[![Annotations on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Annotations-ffcf40)](https://huggingface.co/datasets/DylanShawssyq/SportACU)
+[![Request media access](https://img.shields.io/badge/Media-Request%20access-257779)](https://huggingface.co/datasets/DylanShawssyq/SportACU-Media)
+[![Code license](https://img.shields.io/badge/Code-Apache--2.0-596caa)](LICENSE)
+[![Annotation license](https://img.shields.io/badge/Annotations-CC%20BY--NC%204.0-a54d65)](data/LICENSE.txt)
 
-[Annotations](data/) · [Results](#main-results) · [Evaluation](#run-the-scorer) · [Inference](docs/inference.md) · [Prompts](prompts/) · [Licensing](#licensing)
+[Quick start](#quick-start) · [Results](#main-results) · [Benchmark](#benchmark) · [Evaluation](#run-the-scorer) · [Inference](docs/inference.md) · [Prompts](prompts/) · [Citation](#citation)
 
-What makes a routine graceful? Recognizing a movement and explaining its
-aesthetic qualities are different tasks. SportACU asks models to identify the
-primary abstract concept in an edited sports video and, independently, answer
-questions about the details that convey it.
+**1,500 videos across 42 sports · 2,938 diagnostic questions · 8 categories in 3 pillars**
 
-**Release v1.0.0 · Code and original annotations.** The three data files
-contain the [classification labels](data/classification.jsonl), [Chinese
-questions and options](data/questions.jsonl), and [QA answer keys](data/qa.jsonl).
-You can also [browse the annotations on Hugging Face](https://huggingface.co/datasets/DylanShawssyq/SportACU).
-Verification and scoring work offline without video files.
+What makes a dive graceful? SportACU tests whether a model can identify
+the primary abstract concept in a sports video (**classification**) and
+independently answer questions about the details that convey it (**Diagnostic QA**).
 
-**Video inputs.** [Request access to SportACU Media](https://huggingface.co/datasets/DylanShawssyq/SportACU-Media)
-for the original MP4s and subtitle-removed frames. Requests are reviewed
-individually. Media and source links are not included in this GitHub repository.
-See [data formats and media access](data/README.md).
+![Three examples: a diver's technique, fans respecting public spaces and a gesture mocking a prolonged duel](assets/tasks.svg)
+
+*One example per pillar. Each heading gives the reference category. Questions
+and correct options are translated from Chinese for illustration.*
+
+## Quick start
+
+**Annotations.** [Download the ZIP](https://github.com/dylanshaw338-create/SportACU-Eval/releases/download/v1.1.0/SportACU-annotations.zip)
+or [browse the dataset on Hugging Face](https://huggingface.co/datasets/DylanShawssyq/SportACU).
+Cloning this repository also gives you all three [data files](data/):
+classification labels, questions with options, and QA answer keys.
+Verify them offline with Python 3.10 or later:
 
 ```bash
+git clone https://github.com/dylanshaw338-create/SportACU-Eval.git
+cd SportACU-Eval
 python tools/verify_data.py
 ```
+
+**Videos.** For the TikTok videos described in the paper,
+[request access on Hugging Face](https://huggingface.co/datasets/DylanShawssyq/SportACU-Media).
+Once approved, download the MP4s or subtitle-removed frames directly by
+video ID range. No individual post links are needed.
+
+<details>
+<summary>Download the first 500 videos and preview one input offline</summary>
+
+Run from the repository root with an approved Hugging Face account.
+The preview assembles model inputs locally without calling a model.
+
+```bash
+python -m pip install huggingface_hub -r inference/requirements.txt
+hf auth login
+hf download DylanShawssyq/SportACU-Media videos/videos_01.zip --repo-type dataset --revision v1.0.0 --local-dir media
+python -m zipfile -e media/videos/videos_01.zip media
+python inference/run.py classification --videos media/original --ids v000001
+python inference/run.py qa --videos media/original --questions data/questions.jsonl --ids v000001
+```
+
+For the matching subtitle-removed classification inputs:
+
+```bash
+hf download DylanShawssyq/SportACU-Media subtitle_removed_frames/subtitle_removed_frames_01.zip --repo-type dataset --revision v1.0.0 --local-dir media
+python -m zipfile -e media/subtitle_removed_frames/subtitle_removed_frames_01.zip media
+python inference/run.py classification --frames media/subtitle_removed_frames --ids v000001
+```
+
+Parts `02` and `03` cover the next two groups of 500 videos. Extract each
+ZIP independently to the same directory. See the [data guide](data/README.md)
+for ID alignment and the [inference guide](docs/inference.md) for input conditions.
+
+</details>
 
 ## Main results
 
@@ -64,6 +106,8 @@ by question. N/A means the paper does not report that experiment.
 Each of the **1,500 videos** has one primary category. The **2,938 diagnostic
 questions** are written in Chinese, with four answer options and one correct
 option per question. There are one to four questions per video.
+
+![Category distribution, video durations and sport coverage. Football accounts for 504 videos and basketball for 501.](assets/distribution.png)
 
 | Pillar | ID | Category | Videos | Questions |
 | :--- | :--- | :--- | ---: | ---: |
@@ -118,6 +162,22 @@ benchmark. They are independent of model inference.
 | :--- | :--- | ---: | ---: |
 | Classification | A3 | 206 / 1,500 | 13.73% |
 | Diagnostic QA | A | 759 / 2,938 | 25.83% |
+
+## Citation
+
+To cite the [evaluation software](CITATION.cff), use:
+
+```bibtex
+@software{sportacu2026,
+  author  = {{SportACU contributors}},
+  title   = {{SportACU}: Benchmarking Abstract Concept Understanding in Sports},
+  year    = {2026},
+  version = {1.1.0},
+  url     = {https://github.com/dylanshaw338-create/SportACU-Eval/releases/tag/v1.1.0}
+}
+```
+
+For the annotations, see [dataset attribution](data/README.md#attribution).
 
 ## Licensing
 

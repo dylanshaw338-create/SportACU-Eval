@@ -21,28 +21,34 @@ them when filtering a subset. Keep the classification and QA references
 out of inference prompts. Only `questions.jsonl` is an input for Diagnostic QA.
 Each question has exactly one correct option (A, B, C or D).
 
-From the repository root, run `python tools/verify_data.py` to verify checksums,
-alignment and constant-prediction baselines. These checks do not require videos.
-To score predictions in the [documented format](../README.md#evaluating-predictions):
+The standalone ZIP contains the annotations only. For the tools, follow the
+[quick start](https://github.com/dylanshaw338-create/SportACU-Eval#quick-start)
+and run the following commands from the repository root. The first verifies
+checksums, alignment and constant baselines. The others score your predictions
+in the [documented format](https://github.com/dylanshaw338-create/SportACU-Eval#evaluating-predictions).
+None of these checks require videos.
 
 ```bash
+python tools/verify_data.py
 python evaluation/score.py classification data/classification.jsonl cls.jsonl
 python evaluation/score.py qa data/qa.jsonl qa.jsonl
 ```
 
 ## Media access
 
-The [public annotations](https://huggingface.co/datasets/DylanShawssyq/SportACU)
-and [research media](https://huggingface.co/datasets/DylanShawssyq/SportACU-Media)
-are hosted separately. Sign in to Hugging Face and request media access
-on the latter page. Requests are reviewed individually. Media are not
+For the TikTok videos described in the paper,
+[request access to SportACU Media](https://huggingface.co/datasets/DylanShawssyq/SportACU-Media)
+on Hugging Face. Once approved, download the archives directly and match
+files to the [public annotations](https://huggingface.co/datasets/DylanShawssyq/SportACU)
+by video ID. You do not need individual post links. Media are not
 licensed under CC BY-NC 4.0 and may not be redistributed or sent to external
 model providers without separate permission.
 
 The three original video ZIPs and the three subtitle-removed frame ZIPs
 cover matching groups of 500 video IDs. Each ZIP extracts independently.
-See the media dataset card for ID ranges, checksums and a JPEG loader.
-Source pages are on Douyin; the release does not map IDs to accounts or posts.
+See the media dataset card for ID ranges and checksums, and the
+[inference guide](https://github.com/dylanshaw338-create/SportACU-Eval/blob/main/docs/inference.md)
+for both input formats.
 
 For an authorized subset, filter both references and predictions to the same
 IDs and report coverage. Do not present subset scores as full-set results.
@@ -58,7 +64,7 @@ the license, and indicate any changes. Commercial use is not covered.
 
 Suggested credit: SportACU contributors, *SportACU: Benchmarking Abstract
 Concept Understanding in Sports*, annotations v1.0.0,
-https://github.com/dylanshaw338-create/SportACU-Eval/tree/v1.0.0/data,
+[SportACU annotations](https://huggingface.co/datasets/DylanShawssyq/SportACU),
 CC BY-NC 4.0.
 
 For annotation corrections or rights concerns, contact the maintainers through

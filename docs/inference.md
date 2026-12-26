@@ -14,26 +14,30 @@ from [SportACU Media](https://huggingface.co/datasets/DylanShawssyq/SportACU-Med
 extract to `original/v000001.mp4`, etc. The loader also accepts
 `original/000001/video.mp4`.
 
-The subtitle-removed ZIPs contain pre-sampled 1 fps JPEG sequences, not
-MP4s. Use the frame-reading example in the media dataset card for those
-archives. The MP4 loader below does not read JPEG directories or remove
-subtitles.
+The subtitle-removed ZIPs contain 1 fps JPEG sequences. For classification,
+pass the extracted `subtitle_removed_frames` directory to `--frames` instead
+of `--videos`. The runner reads `v000001/frame_00001.jpg` and subsequent
+frames in order, without re-encoding. Diagnostic QA uses only original MP4s.
+See the [download commands](../README.md#quick-start) for both conditions.
 
-Each run samples at 1 fps, starting at time zero. The reference loader uses
-the nominal frame rate and the nearest frame to each sampled second. If more
-than 100 samples remain, it selects 100 uniformly spaced indices including
-the endpoints. Use constant-frame-rate inputs for this implementation;
+For MP4s the loader samples at 1 fps, starting at time zero, using the
+nominal frame rate and the nearest frame to each sampled second. JPEG
+sequences are already sampled. Both inputs use all samples up to 100 and
+100 uniformly spaced indices including the endpoints for longer sequences.
+Use constant-frame-rate MP4s for this implementation;
 variable-frame-rate timestamps may differ. The model receives ordered JPEG
 frames and task instructions, without audio, web search or source metadata.
 
 ## Offline preview
 
-These commands decode one video and assemble its messages locally. No model
+These commands assume you extracted each ZIP into `media/`. They assemble
+messages for one video locally. No model
 is contacted. The QA input is the questions file, never the answer key.
 
 ```bash
-python inference/run.py classification --videos original --ids v000001
-python inference/run.py qa --videos original --questions data/questions.jsonl --ids v000001
+python inference/run.py classification --videos media/original --ids v000001
+python inference/run.py classification --frames media/subtitle_removed_frames --ids v000001
+python inference/run.py qa --videos media/original --questions data/questions.jsonl --ids v000001
 ```
 
 The runner replaces the classification frame marker with image inputs. For
@@ -49,11 +53,12 @@ Only send inputs that you have permission to share with the named service.
 Set `SPORTACU_API_KEY` in the environment, and replace the example URL and
 model with a trusted multimodal chat-completions endpoint and model ID.
 Adding `--send` transmits the frames and may incur charges. Start with one
-video. Without `--ids`, the runner processes the entire supplied input set.
+video. Without `--ids`, classification processes all videos in the input
+directory and QA requires every video in the questions file.
 
 ```bash
-python inference/run.py classification --videos original --ids v000001 --send --endpoint https://example.invalid/v1/chat/completions --model MODEL --output cls-one.jsonl
-python inference/run.py qa --videos original --questions data/questions.jsonl --ids v000001 --send --endpoint https://example.invalid/v1/chat/completions --model MODEL --output qa-one.jsonl
+python inference/run.py classification --videos media/original --ids v000001 --send --endpoint https://example.invalid/v1/chat/completions --model MODEL --output cls-one.jsonl
+python inference/run.py qa --videos media/original --questions data/questions.jsonl --ids v000001 --send --endpoint https://example.invalid/v1/chat/completions --model MODEL --output qa-one.jsonl
 ```
 
 The adapter requests temperature 0. Use a model that supports greedy decoding

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this release when using the SportACU evaluation software. See data/README.md for annotation attribution."
+type: software
+title: "SportACU: Benchmarking Abstract Concept Understanding in Sports"
+authors:
+  - name: "SportACU contributors"
+version: "1.1.0"
+date-released: 2026-12-26
+repository-code: "https://github.com/dylanshaw338-create/SportACU-Eval"
+url: "https://github.com/dylanshaw338-create/SportACU-Eval/releases/tag/v1.1.0"
+license: Apache-2.0

@@ -29,6 +29,10 @@
 *.jpg
 *.jpeg
 *.png
+!/assets/distribution.png
+/media/
+/original/
+/subtitle_removed_frames/
 *.csv
 *.json
 *.jsonl

@@ -53,6 +53,27 @@ def frames(path):
         cap.release()
 
 
+def frame_paths(root, vid):
+    """Validate a released 1 fps sequence before applying the frame cap."""
+    if not re.fullmatch(r"v[0-9]{6}", vid):
+        raise ValueError("Invalid video ID")
+    paths = sorted((root / vid).glob("*.jpg"))
+    if not paths or any(p.name != f"frame_{i:05d}.jpg" or not p.is_file()
+                        for i, p in enumerate(paths, 1)):
+        raise ValueError(f"Missing or misnumbered JPEG frames: {vid}")
+    return [paths[i] for i in indices(len(paths), 1)]
+
+
+def read_jpegs(paths):
+    images = []
+    for path in paths:
+        data = path.read_bytes()
+        if not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9"):
+            raise ValueError(f"Invalid or truncated JPEG: {path}")
+        images.append(base64.b64encode(data).decode("ascii"))
+    return images
+
+
 def read_inputs(path):
     groups = defaultdict(list)
     seen = set()
@@ -114,6 +135,8 @@ def video_path(root, vid):
 
 
 def run(args):
+    if args.frames and args.task != "classification":
+        raise ValueError("Diagnostic QA requires original videos via --videos")
     if (args.task == "qa") != bool(args.questions):
         raise ValueError("Pass --questions only and always for QA")
     groups = read_inputs(args.questions) if args.questions else {}
@@ -121,13 +144,18 @@ def run(args):
         ids = args.ids
     elif args.task == "qa":
         ids = sorted(groups)
+    elif args.frames:
+        ids = sorted(p.name for p in args.frames.glob("v*") if p.is_dir())
     else:
         ids = sorted([p.stem for p in args.videos.glob("v*.mp4")] +
                      ["v" + p.parent.name for p in args.videos.glob("[0-9]?????/video.mp4")])
     if not ids or len(set(ids)) != len(ids):
         raise ValueError("Expected a non-empty set of unique videos")
+    sequences = {}
     for vid in ids:
-        if not video_path(args.videos, vid).is_file():
+        if args.frames:
+            sequences[vid] = frame_paths(args.frames, vid)
+        elif not video_path(args.videos, vid).is_file():
             raise ValueError(f"Invalid or missing video: {vid}")
         if args.task == "qa" and not 1 <= len(groups.get(vid, [])) <= 4:
             raise ValueError(f"Invalid question count for {vid}")
@@ -147,7 +175,8 @@ def run(args):
     try:
         for vid in ids:
             questions = groups.get(vid, [])
-            images = frames(video_path(args.videos, vid))
+            images = (read_jpegs(sequences[vid]) if args.frames
+                      else frames(video_path(args.videos, vid)))
             payload = messages(args.task, images, questions)
             print(f"{vid}: {len(images)} frames, {len(questions)} questions", flush=True)
             if output is None:
@@ -169,7 +198,10 @@ def run(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=["classification", "qa"])
-    parser.add_argument("--videos", required=True, type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--videos", type=Path, help="Original MP4 root")
+    source.add_argument("--frames", type=Path,
+                        help="Subtitle-removed 1 fps JPEG root (classification only)")
     parser.add_argument("--questions", type=Path)
     parser.add_argument("--ids", nargs="+", help="Video IDs; defaults to the entire input set")
     parser.add_argument("--send", action="store_true")

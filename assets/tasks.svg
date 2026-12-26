@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="322" viewBox="0 0 1200 322" role="img" aria-labelledby="title desc">
+  <title id="title">SportACU: classification and Diagnostic QA examples</title>
+  <desc id="desc">Three independent videos illustrate aesthetics, norms and ethics, and non-literal meaning. Each column pairs a reference category with a translated question and its correct answer.</desc>
+  <rect width="1200" height="322" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#222d3a">
+    <path d="M0 0h392v86H0z" fill="#596caa"/>
+    <path d="M404 0h392v86H404z" fill="#a54d65"/>
+    <path d="M808 0h392v86H808z" fill="#257779"/>
+    <path d="M0 86h392v236H0z" fill="#f0f3fb"/>
+    <path d="M404 86h392v236H404z" fill="#fcf1f4"/>
+    <path d="M808 86h392v236H808z" fill="#ebf6f5"/>
+    <g fill="#fff">
+      <g font-size="19">
+        <text x="22" y="29">Pillar A</text>
+        <text x="426" y="29">Pillar B</text>
+        <text x="830" y="29">Pillar C</text>
+      </g>
+      <g font-size="26" font-weight="bold">
+        <text x="22" y="65">A3 &#183; Aesthetics</text>
+        <text x="426" y="65">B3 &#183; Norms &amp; Ethics</text>
+        <text x="830" y="65">C2 &#183; Rhetoric &amp; Non-literal</text>
+      </g>
+    </g>
+    <g font-size="23">
+      <text x="22" y="125">How does the diver<tspan x="22" dy="29">execute the dive?</tspan></text>
+      <text x="426" y="125">Which sporting norm do the<tspan x="426" dy="29">fans uphold here?</tspan></text>
+      <text x="830" y="125">What is this gesture<tspan x="830" dy="29">poking fun at?</tspan></text>
+    </g>
+    <path d="M22 179h348m56 0h348m56 0h348" stroke="#bdc8d2" stroke-width="1.5"/>
+    <g font-size="22" font-weight="bold">
+      <text x="22" y="213" fill="#40548e">C. Precise body control in the<tspan x="22" dy="27">air maintains the rhythm of</tspan><tspan x="22" dy="27">rotation and the entry angle.</tspan></text>
+      <text x="426" y="213" fill="#903d55">D. Respect for shared<tspan x="426" dy="27">public spaces.</tspan></text>
+      <text x="830" y="213" fill="#176565">A. A prolonged one-on-one<tspan x="830" dy="27">duel between two players.</tspan></text>
+    </g>
+    <g font-size="17" fill="#506070">
+      <text x="22" y="303">v001074 &#183; q002113</text>
+      <text x="426" y="303">v001484 &#183; q002904</text>
+      <text x="830" y="303">v000154 &#183; q000335</text>
+    </g>
+  </g>
+</svg>
