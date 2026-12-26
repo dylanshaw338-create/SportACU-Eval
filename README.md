@@ -13,10 +13,11 @@ What makes a dive graceful? SportACU tests whether a model can identify
 the primary abstract concept in a sports video (**classification**) and
 independently answer questions about the details that convey it (**Diagnostic QA**).
 
-![Three examples: a diver's technique, fans respecting public spaces and a gesture mocking a prolonged duel](assets/tasks.svg)
+![SportACU benchmark construction, evaluation and examples of all eight categories across three pillars](assets/overview.png)
 
-*One example per pillar. Each heading gives the reference category. Questions
-and correct options are translated from Chinese for illustration.*
+*Overview of SportACU. Eight abstract concepts in sports are organized into
+three pillars. Classification serves as the primary task. Diagnostic QA
+provides a complementary assessment for fine-grained understanding.*
 
 ## Quick start
 

@@ -30,6 +30,7 @@
 *.jpeg
 *.png
 !/assets/distribution.png
+!/assets/overview.png
 /media/
 /original/
 /subtitle_removed_frames/
