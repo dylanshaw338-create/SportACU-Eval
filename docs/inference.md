@@ -4,6 +4,9 @@ This is a reference implementation of the visual protocol in Section 4.1
 and the appendix. It does not claim to recreate provider-specific decoding,
 video preprocessing or historical API responses bit for bit.
 
+The v2.0.0 QA input is in English. Keep the original video content, including
+any embedded text, unchanged. Report the QA language and version with your scores.
+
 ## Inputs
 
 Install the optional dependencies with

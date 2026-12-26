@@ -1,9 +1,13 @@
-# SportACU annotations · v1.0.0
+# SportACU annotations · v2.0.0
 
-This release contains the original annotations for 1,500 edited sports videos
-and 2,938 Diagnostic QA items. It includes neither the underlying videos nor
-permission to redistribute them. The questions and four answer options are
-in Chinese, as used in the paper.
+This release contains annotations for 1,500 edited sports videos and
+2,938 Diagnostic QA items. It includes neither the underlying videos nor
+permission to redistribute them.
+
+**English edition.** All 2,938 questions and 11,752 options were translated
+from Chinese using Codex. The IDs, option order, answer keys and classification
+labels are unchanged. The paper evaluated the Chinese questions. Report
+results on this edition as **SportACU v2.0.0 (English)**.
 
 | File | Rows | Content |
 | --- | ---: | --- |
@@ -25,7 +29,7 @@ The standalone ZIP contains the annotations only. For the tools, follow the
 [quick start](https://github.com/dylanshaw338-create/SportACU-Eval#quick-start)
 and run the following commands from the repository root. The first verifies
 checksums, alignment and constant baselines. The others score your predictions
-in the [documented format](https://github.com/dylanshaw338-create/SportACU-Eval#evaluating-predictions).
+in the [documented format](https://github.com/dylanshaw338-create/SportACU-Eval#run-the-scorer).
 None of these checks require videos.
 
 ```bash
@@ -57,13 +61,13 @@ alone are insufficient to reproduce visual inference.
 
 ## Attribution
 
-The original annotations in the three JSONL files are distributed under
+The annotations, including the English translation, are distributed under
 [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/)
 ([legal code](LICENSE.txt)). For reuse, give appropriate credit, reference
 the license, and indicate any changes. Commercial use is not covered.
 
 Suggested credit: SportACU contributors, *SportACU: Benchmarking Abstract
-Concept Understanding in Sports*, annotations v1.0.0,
+Concept Understanding in Sports*, annotations v2.0.0 (English),
 [SportACU annotations](https://huggingface.co/datasets/DylanShawssyq/SportACU),
 CC BY-NC 4.0.
 

@@ -7,7 +7,7 @@
 
 [Quick start](#quick-start) · [Results](#main-results) · [Benchmark](#benchmark) · [Evaluation](#run-the-scorer) · [Inference](docs/inference.md) · [Prompts](prompts/) · [Citation](#citation)
 
-**1,500 videos across 42 sports · 2,938 diagnostic questions · 8 categories in 3 pillars**
+**1,500 videos across 42 sports · 2,938 English diagnostic questions · 8 categories in 3 pillars**
 
 What makes a dive graceful? SportACU tests whether a model can identify
 the primary abstract concept in a sports video (**classification**) and
@@ -21,7 +21,7 @@ provides a complementary assessment for fine-grained understanding.*
 
 ## Quick start
 
-**Annotations.** [Download the ZIP](https://github.com/dylanshaw338-create/SportACU-Eval/releases/download/v1.1.0/SportACU-annotations.zip)
+**Annotations.** [Download the English annotations (ZIP)](https://github.com/dylanshaw338-create/SportACU-Eval/releases/download/v2.0.0/SportACU-annotations.zip)
 or [browse the dataset on Hugging Face](https://huggingface.co/datasets/DylanShawssyq/SportACU).
 Cloning this repository also gives you all three [data files](data/):
 classification labels, questions with options, and QA answer keys.
@@ -71,7 +71,8 @@ for ID alignment and the [inference guide](docs/inference.md) for input conditio
 
 Accuracy (%) from Tables 1 and 2. The first two columns are eight-way
 classification under different subtitle conditions. Diagnostic QA is scored
-by question. N/A means the paper does not report that experiment.
+by question. The paper's QA scores use the original Chinese questions, not
+the English translation in v2.0.0. N/A means the paper does not report that experiment.
 
 <!-- scores:start -->
 | Model | Original | Subtitle-removed | Diagnostic QA |
@@ -104,9 +105,10 @@ by question. N/A means the paper does not report that experiment.
 
 ## Benchmark
 
-Each of the **1,500 videos** has one primary category. The **2,938 diagnostic
-questions** are written in Chinese, with four answer options and one correct
-option per question. There are one to four questions per video.
+Each of the **1,500 videos** has one primary category and one to four
+diagnostic questions. The **2,938 questions** and all four options per
+question are in English. The translation preserves the original video IDs,
+question IDs, option order and answer key. Video content is unchanged.
 
 ![Category distribution, video durations and sport coverage. Football accounts for 504 videos and basketball for 501.](assets/distribution.png)
 
@@ -173,8 +175,8 @@ To cite the [evaluation software](CITATION.cff), use:
   author  = {{SportACU contributors}},
   title   = {{SportACU}: Benchmarking Abstract Concept Understanding in Sports},
   year    = {2026},
-  version = {1.1.0},
-  url     = {https://github.com/dylanshaw338-create/SportACU-Eval/releases/tag/v1.1.0}
+  version = {2.0.0},
+  url     = {https://github.com/dylanshaw338-create/SportACU-Eval/releases/tag/v2.0.0}
 }
 ```
 

@@ -2,6 +2,8 @@
 
 Values are transcribed from the paper, not fresh model runs. Accuracy and macro-F1 are percentages. N counts valid predictions. Pillar accuracy requires the exact category, not just the correct pillar.
 
+Diagnostic QA scores below use the original Chinese questions. They are not scores on the English translation released in v2.0.0.
+
 ## Classification: original frames
 
 | Model | N | A | B | C | Overall | Macro-F1 |

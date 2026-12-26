@@ -46,11 +46,15 @@ def verify():
                 set(key) == {"id", "video_id", "answer", "category"}, f"Invalid fields: {uid}")
         require(q["video_id"] == key["video_id"] and
                 videos[q["video_id"]]["category"] == key["category"], f"Bad mapping: {uid}")
-        require(set(q["options"]) == set(OPTIONS) and key["answer"] in OPTIONS
+        require(list(q["options"]) == list("ABCD") and key["answer"] in OPTIONS
                 and all(isinstance(s, str) and s.strip() for s in q["options"].values())
                 and len({s.strip() for s in q["options"].values()}) == 4, f"Bad options: {uid}")
+        for text in (q["question"], *q["options"].values()):
+            require(isinstance(text, str) and text.strip() and
+                    not re.search(r"[\u3400-\u9fff\uf900-\ufaff\ufffd]", text),
+                    f"Missing or untranslated QA text: {uid}")
 
-    print(f"Verified {len(videos)} videos and {len(questions)} QA items.")
+    print(f"Verified {len(videos)} videos and {len(questions)} English QA items.")
     with tempfile.TemporaryDirectory() as tmp:
         for task, rows, choice, expected in [
                 ("classification", videos, "A3", 206), ("qa", keys, "A", 759)]:
